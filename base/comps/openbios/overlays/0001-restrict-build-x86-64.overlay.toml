@@ -1,0 +1,9 @@
+[metadata]
+category = "azl-platform-adaptation"
+upstreamable = true
+
+[[overlays]]
+description = "Restrict build to x86_64 — forthstrap segfaults on aarch64 (upstream bug #18/#25)"
+type = "spec-add-tag"
+tag = "ExclusiveArch"
+value = "x86_64"
