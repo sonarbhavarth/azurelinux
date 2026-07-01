@@ -1,0 +1,9 @@
+[metadata]
+category = "azl-dep-missing-workaround"
+upstreamable = false
+
+[[overlays]]
+description = "Add missing jmespath BuildRequires — transitive dep of aws-sdk-go, not pulled in due to bootstrap mode"
+type = "spec-add-tag"
+tag = "BuildRequires"
+value = "golang(github.com/jmespath/go-jmespath)"

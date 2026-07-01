@@ -1,0 +1,10 @@
+[metadata]
+category = "azl-dep-missing-workaround"
+upstreamable = false
+
+[[overlays]]
+description = "Disable dynamic BuildRequires generation — transitive dep on dead golang-github-sagikazarmark-crypt"
+type = "spec-search-replace"
+section = "%generate_buildrequires"
+regex = "%go_generate_buildrequires"
+replacement = "# Disabled: transitive dep on dead golang-github-sagikazarmark-crypt (see comp.toml)"
