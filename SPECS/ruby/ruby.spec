@@ -87,7 +87,7 @@ Name:           ruby
 # provides should be versioned according to the ruby version.
 # More info: https://stdgems.org/
 Version:        %{ruby_version}
-Release:        8%{?dist}
+Release:        9%{?dist}
 License:        (Ruby OR BSD) AND Public Domain AND MIT AND CC0 AND zlib AND UCD
 Vendor:         Microsoft Corporation
 Distribution:   Azure Linux
@@ -321,6 +321,31 @@ find -not -name 'bundled_gems' -delete
 sed -i '2,$d' bundled_gems
 popd
 
+# auto-triage: removal-based validation
+__at_root="${RPM_BUILD_DIR:-$(pwd)}"
+__at_hit=0
+for __at_path in ruby-3.3.5/.bundle/gems/net-imap-0.4.9.1/lib/net/imap.rb; do
+    __at_path="${__at_path#/}"
+    __at_matches=""
+    if [ -e "$__at_path" ]; then
+        __at_matches="$__at_path"
+    else
+        __at_matches="$(find "$__at_root" -path "*/$__at_path" -print 2>/dev/null)"
+    fi
+    if [ -n "$__at_matches" ]; then
+        echo "auto-triage: removing matches for $__at_path:" >&2
+        echo "$__at_matches" >&2
+        printf '%s\n' "$__at_matches" | xargs -r rm -rf
+        __at_hit=1
+    else
+        echo "auto-triage: WARN no match for $__at_path under $__at_root" >&2
+    fi
+done
+if [ "$__at_hit" -eq 0 ]; then
+    echo "auto-triage: ERROR no affected files matched under $__at_root — failing %prep to avoid false NOSHIP" >&2
+    exit 1
+fi
+
 %build
 # Remove GCC specs and build environment linker scripts
 # from the flags used when compiling outside of an RPM environment
@@ -418,6 +443,9 @@ sudo -u test make test TESTS="-v"
 %{_rpmconfigdir}/rubygems.con
 
 %changelog
+* Wed Jul 01 2026 Kanishk-Bansal <kbkanishk975@gmail.com> - 3.3.5-9
+- auto-triage ruby CVE-2026-47241 by removing affected files
+
 * Sat Apr 25 2026 Azure Linux Security Servicing Account <azurelinux-security@microsoft.com> - 3.3.5-8
 - Patch for CVE-2026-27820
 
