@@ -1,0 +1,8 @@
+[metadata]
+category = "azl-pruning"
+
+[[overlays]]
+description = "Drop BuildRequires on pkgconfig(libavcodec) — only used by uninstalled alffplay example"
+type = "spec-remove-tag"
+tag = "BuildRequires"
+value = "pkgconfig(libavcodec)"

@@ -1,0 +1,9 @@
+[metadata]
+category = "azl-pruning"
+upstreamable = false
+
+[[overlays]]
+description = "Remove infinipath-psm-devel BuildRequires — legacy hardware, not packaged in Azure Linux"
+type = "spec-remove-tag"
+tag = "BuildRequires"
+value = "infinipath-psm-devel"
