@@ -1,0 +1,13 @@
+# The spec uses explicit %patch calls (not %autopatch/%patchlist), so patch-add
+# only registers the Patch tag — we need to apply it ourselves.
+# Patch4 because upstream has Patch1-3; patch-add auto-assigns the next number.
+
+[metadata]
+category = "azl-compatibility"
+upstreamable = true
+
+[[overlays]]
+type = "spec-append-lines"
+section = "%prep"
+description = "Apply the disable-call-graphs patch"
+lines = ["%patch -P4 -p1"]

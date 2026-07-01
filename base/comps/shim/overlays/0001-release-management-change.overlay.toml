@@ -1,0 +1,26 @@
+# TEMPORARILY force dist tag to be present in release to avoid NEVR conflicts
+
+[metadata]
+category = "azl-release-management"
+upstreamable = false
+
+[[overlays]]
+type = "spec-search-replace"
+regex = "%global dist.*"
+replacement = ""
+
+# TEMPORARILY remove release from the dependency on the shim unsigned packages
+[[overlays]]
+type = "spec-search-replace"
+regex = "^BuildRequires:.*unsignedx64.*$"
+replacement = "BuildRequires: %{unsignedx64} = 15.8"
+
+[[overlays]]
+type = "spec-search-replace"
+regex = "^BuildRequires:.*unsignedia32.*$"
+replacement = "BuildRequires: %{unsignedia32} = 15.8"
+
+[[overlays]]
+type = "spec-search-replace"
+regex = "^BuildRequires:.*unsignedaa64.*$"
+replacement = "BuildRequires: %{unsignedaa64} = 15.8"
