@@ -1,5 +1,7 @@
 """Minimal stdlib HTTP server used to validate the Python runtime."""
 
+from __future__ import annotations
+
 from http.server import BaseHTTPRequestHandler, HTTPServer
 from pathlib import Path
 
