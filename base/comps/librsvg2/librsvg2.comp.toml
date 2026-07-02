@@ -2,7 +2,6 @@
 
 # Use vendored Rust dependencies (like RHEL) to avoid dynamic cargo BR generation
 # which pulls in rust-image+avif-native → dav1d, a crate not available in AZL.
-# https://52.249.25.247/koji/taskinfo?taskID=2590970
 [[components.librsvg2.overlays]]
 description = "Enable bundled Rust dependencies — AZL does not ship dav1d crate needed by rust-image+avif-native"
 type = "spec-search-replace"
