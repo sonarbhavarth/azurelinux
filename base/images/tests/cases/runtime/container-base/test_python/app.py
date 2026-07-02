@@ -9,7 +9,10 @@ RESPONSE = Path(__file__).with_name("response.txt").read_bytes()
 
 
 class Handler(BaseHTTPRequestHandler):
+    """Serve the fixed response body for every request."""
+
     def do_GET(self):  # noqa: N802 - http.server API
+        """Write the response body with a 200 OK status."""
         self.send_response(200)
         self.send_header("Content-Type", "text/plain")
         self.end_headers()
