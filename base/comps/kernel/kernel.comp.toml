@@ -14,7 +14,7 @@ without = [
 
 [components.kernel.build.defines]
 # RPM release number for the Azure Linux kernel package
-azl_pkgrelease = "5"
+azl_pkgrelease = "6"
 # 4th version component from the AZL kernel source (6.18.31.1). Included in specrelease so it appears
 # in the RPM Release tag, uname -r, and /lib/modules/ path (e.g. 6.18.31-1.1.azl4.aarch64).
 kextraversion = "1"
@@ -224,6 +224,15 @@ description = "Register kmod-nvidia-open.inc as Source6002"
 type = "spec-insert-tag"
 tag = "Source6002"
 value = "kmod-nvidia-open.inc"
+
+[[components.kernel.overlays]]
+description = "Add conditional Requires for kmod-nvidia-open to base kernel package."
+type = "spec-search-replace"
+regex = '^Requires:\s*\(\(%\{name\}-modules-extra-uname-r\s*=\s*%\{KVERREL\}\)\s*if\s*%\{name\}-modules-extra-matched\)$'
+replacement = """Requires: ((%{name}-modules-extra-uname-r = %{KVERREL}) if %{name}-modules-extra-matched)
+%ifarch x86_64 aarch64
+Requires: ((kmod-nvidia-open-uname-r = %{KVERREL}) if kmod-nvidia-open-matched)
+%endif"""
 
 # --- kmod framework: phase anchor insertion ---
 # These overlays insert unique sentinel comments at unconditional locations in
