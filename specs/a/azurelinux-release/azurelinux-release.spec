@@ -39,7 +39,7 @@ Summary:        Azure Linux release files
 Name:           azurelinux-release
 Version:        4.0
 # TODO(azl): Review whether we can move back to autorelease (with conditional -p)
-Release:        18%{?dist}
+Release:        19%{?dist}
 License:        MIT
 URL:            https://aka.ms/azurelinux
 
@@ -58,6 +58,7 @@ Source21:       50-azure-cloud.conf
 Source22:       70-azurelinux-hardening.conf
 Source23:       50-client-alive-interval.conf
 Source24:       50-permit-root-login.conf
+Source25:       10-azure-kvp.cfg
 
 BuildArch:      noarch
 
@@ -227,6 +228,13 @@ Requires(meta): azurelinux-release-container = %{version}-%{release}
 Provides the necessary files for a Azure Linux installation that is identifying
 itself as Azure Linux WSL.
 %endif
+
+%package -n cloud-init-azure-kvp
+Summary:        Cloud-init configuration for Hyper-V telemetry
+Requires:       cloud-init
+
+%description -n cloud-init-azure-kvp
+Cloud-init configuration for Hyper-V telemetry on Azure guests.
 
 %prep
 mkdir -p licenses
@@ -411,6 +419,9 @@ install -Dm0644 %{SOURCE16} -t %{buildroot}%{_prefix}/share/dnf5/libdnf.conf.d/
 # Install sysctl configuration
 install -Dm0644 %{SOURCE22} -t %{buildroot}%{_sysctldir}/
 
+# Install cloud-init configuration for Hyper-V telemetry reporting.
+install -Dm0644 %{SOURCE25} -t %{buildroot}%{_sysconfdir}/cloud/cloud.cfg.d/
+
 
 %files common
 %license licenses/LICENSE
@@ -477,8 +488,14 @@ install -Dm0644 %{SOURCE22} -t %{buildroot}%{_sysctldir}/
 %attr(0644,root,root) %{_swidtagdir}/com.microsoft.AzureLinux-variant.swidtag.wsl
 %endif
 
+%files -n cloud-init-azure-kvp
+%config(noreplace) %{_sysconfdir}/cloud/cloud.cfg.d/10-azure-kvp.cfg
+
 
 %changelog
+* Mon Jul 06 2026 Mitch Zhu <mitchzhu@microsoft.com> - 4.0-19
+- Add cloud-init Azure KVP telemetry config subpackage
+
 * Wed Jun 10 2026 Andrew Phelps <anphel@microsoft.com> - 4.0-18
 - Update CPE_NAME in os-release to a well-formed CPE 2.3 formatted string
   (microsoft:azure_linux), replacing the legacy CPE 2.2 URI binding
