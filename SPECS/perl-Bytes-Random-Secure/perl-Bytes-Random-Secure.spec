@@ -5,7 +5,7 @@
 Summary:        Perl extension to generate cryptographically-secure random bytes
 Name:           perl-Bytes-Random-Secure
 Version:        0.29
-Release:        22%{?dist}
+Release:        23%{?dist}
 License:        GPL+ OR Artistic
 Vendor:         Microsoft Corporation
 Distribution:   Azure Linux
@@ -87,13 +87,13 @@ unset RELEASE_TESTING
 make test
 
 %files
-%license README
-%doc Changes README examples
+%doc README
+%license Changes README examples
 %{perl_vendorlib}/*
 %{_mandir}/man3/*
 
 %changelog
-* Wed Jul 01 2026 Azure Linux Security Servicing Account <azurelinux-security@microsoft.com> - 0.29-22
+* Wed Jul 01 2026 Azure Linux Security Servicing Account <azurelinux-security@microsoft.com> - 0.29-23
 - Patch for CVE-2026-11625
 
 * Tue May 31 2022 Pawel Winogrodzki <pawelwi@microsoft.com> - 0.29-21
