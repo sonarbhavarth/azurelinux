@@ -229,13 +229,6 @@ Provides the necessary files for a Azure Linux installation that is identifying
 itself as Azure Linux WSL.
 %endif
 
-%package -n cloud-init-azure-kvp
-Summary:        Cloud-init configuration for Hyper-V telemetry
-Requires:       cloud-init
-
-%description -n cloud-init-azure-kvp
-Cloud-init configuration for Hyper-V telemetry on Azure guests.
-
 %prep
 mkdir -p licenses
 
@@ -353,6 +346,7 @@ install -Dm0644 %{SOURCE17} -t %{buildroot}%{_prefix}/lib/sysctl.d/
 install -Dm0644 %{SOURCE20} -t %{buildroot}%{_sysconfdir}/chrony.d/
 install -Dm0644 %{SOURCE21} -t %{buildroot}%{_prefix}/lib/systemd/networkd.conf.d/
 install -Dm0600 %{SOURCE23} -t %{buildroot}%{_sysconfdir}/ssh/sshd_config.d/
+install -Dm0644 %{SOURCE25} -t %{buildroot}%{_sysconfdir}/cloud/cloud.cfg.d/
 %endif
 
 %if %{with container}
@@ -419,9 +413,6 @@ install -Dm0644 %{SOURCE16} -t %{buildroot}%{_prefix}/share/dnf5/libdnf.conf.d/
 # Install sysctl configuration
 install -Dm0644 %{SOURCE22} -t %{buildroot}%{_sysctldir}/
 
-# Install cloud-init configuration for Hyper-V telemetry reporting.
-install -Dm0644 %{SOURCE25} -t %{buildroot}%{_sysconfdir}/cloud/cloud.cfg.d/
-
 
 %files common
 %license licenses/LICENSE
@@ -461,6 +452,10 @@ install -Dm0644 %{SOURCE25} -t %{buildroot}%{_sysconfdir}/cloud/cloud.cfg.d/
 
 %if %{with cloud}
 %files cloud
+%dir %{_sysconfdir}/cloud
+%dir %{_sysconfdir}/cloud/cloud.cfg.d
+%config(noreplace) %{_sysconfdir}/cloud/cloud.cfg.d/10-azure-kvp.cfg
+
 %files identity-cloud
 %{_prefix}/lib/os-release.cloud
 %attr(0644,root,root) %{_swidtagdir}/com.microsoft.AzureLinux-variant.swidtag.cloud
@@ -488,13 +483,10 @@ install -Dm0644 %{SOURCE25} -t %{buildroot}%{_sysconfdir}/cloud/cloud.cfg.d/
 %attr(0644,root,root) %{_swidtagdir}/com.microsoft.AzureLinux-variant.swidtag.wsl
 %endif
 
-%files -n cloud-init-azure-kvp
-%config(noreplace) %{_sysconfdir}/cloud/cloud.cfg.d/10-azure-kvp.cfg
-
 
 %changelog
 * Mon Jul 06 2026 Mitch Zhu <mitchzhu@microsoft.com> - 4.0-19
-- Add cloud-init Azure KVP telemetry config subpackage
+- Add cloud-init Azure KVP telemetry config to the cloud release package
 
 * Wed Jun 10 2026 Andrew Phelps <anphel@microsoft.com> - 4.0-18
 - Update CPE_NAME in os-release to a well-formed CPE 2.3 formatted string
